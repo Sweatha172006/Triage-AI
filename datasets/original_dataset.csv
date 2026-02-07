@@ -1,0 +1,93 @@
+Disease,Fever,Cough,Fatigue,Difficulty_Breathing,Age,Gender,Blood_Pressure,Cholesterol_Level,Outcome
+Common Cold,Yes,Yes,Yes,No,25,M,Normal,Normal,Mild
+Influenza,Yes,Yes,Yes,No,35,F,Normal,Normal,Moderate
+Pneumonia,Yes,Yes,Yes,Yes,55,M,High,High,Severe
+Asthma,No,Yes,No,Yes,28,F,Normal,Normal,Moderate
+Bronchitis,Yes,Yes,Yes,No,42,M,Normal,High,Moderate
+Heart Disease,No,No,Yes,Yes,65,M,High,High,Severe
+Anxiety Disorder,No,No,Yes,No,30,F,Normal,Normal,Mild
+Common Cold,Yes,No,Yes,No,22,F,Normal,Normal,Mild
+Influenza,Yes,Yes,No,No,40,M,Normal,Normal,Moderate
+Asthma,No,Yes,Yes,Yes,35,F,High,Normal,Severe
+Common Cold,No,Yes,No,No,18,M,Normal,Normal,Mild
+Pneumonia,Yes,Yes,Yes,Yes,60,F,High,High,Severe
+Heart Disease,No,No,Yes,Yes,70,M,High,High,Severe
+Anxiety Disorder,Yes,No,Yes,No,28,M,Normal,Normal,Mild
+Common Cold,Yes,Yes,Yes,No,32,F,Normal,Normal,Mild
+Influenza,Yes,Yes,Yes,No,45,M,Normal,High,Moderate
+Bronchitis,Yes,Yes,No,No,38,F,Normal,Normal,Moderate
+Asthma,No,Yes,Yes,Yes,25,M,Normal,Normal,Moderate
+Common Cold,Yes,No,No,No,20,F,Normal,Normal,Mild
+Pneumonia,Yes,Yes,Yes,Yes,50,M,High,High,Severe
+Influenza,Yes,Yes,Yes,No,48,F,Normal,Normal,Moderate
+Heart Disease,No,No,Yes,Yes,75,F,High,High,Severe
+Common Cold,No,Yes,No,No,19,M,Normal,Normal,Mild
+Anxiety Disorder,No,No,Yes,No,26,F,Normal,Normal,Mild
+Bronchitis,Yes,Yes,Yes,No,40,M,Normal,Normal,Moderate
+Asthma,No,Yes,Yes,Yes,33,F,Normal,Normal,Moderate
+Pneumonia,Yes,Yes,Yes,Yes,62,M,High,High,Severe
+Common Cold,Yes,Yes,Yes,No,27,F,Normal,Normal,Mild
+Influenza,Yes,Yes,No,No,36,M,Normal,High,Moderate
+Heart Disease,No,No,Yes,Yes,68,M,High,High,Severe
+Common Cold,Yes,No,Yes,No,23,F,Normal,Normal,Mild
+Asthma,No,Yes,Yes,Yes,29,M,Normal,Normal,Moderate
+Bronchitis,Yes,Yes,Yes,No,44,F,Normal,Normal,Moderate
+Pneumonia,Yes,Yes,Yes,Yes,58,F,High,High,Severe
+Influenza,Yes,Yes,Yes,No,46,M,Normal,Normal,Moderate
+Anxiety Disorder,No,No,Yes,No,31,F,Normal,Normal,Mild
+Common Cold,No,Yes,Yes,No,21,M,Normal,Normal,Mild
+Heart Disease,No,No,Yes,Yes,72,M,High,High,Severe
+Asthma,No,Yes,No,Yes,24,F,Normal,Normal,Moderate
+Bronchitis,Yes,Yes,Yes,No,39,M,Normal,High,Moderate
+Common Cold,Yes,Yes,No,No,26,F,Normal,Normal,Mild
+Pneumonia,Yes,Yes,Yes,Yes,56,M,High,High,Severe
+Influenza,Yes,Yes,Yes,No,41,F,Normal,Normal,Moderate
+Anxiety Disorder,Yes,No,Yes,No,29,M,Normal,Normal,Mild
+Asthma,No,Yes,Yes,Yes,32,F,Normal,Normal,Moderate
+Common Cold,No,Yes,No,No,20,M,Normal,Normal,Mild
+Heart Disease,No,No,Yes,Yes,66,F,High,High,Severe
+Bronchitis,Yes,Yes,Yes,No,43,M,Normal,Normal,Moderate
+Pneumonia,Yes,Yes,Yes,Yes,61,F,High,High,Severe
+Influenza,Yes,Yes,No,No,37,M,Normal,High,Moderate
+Anxiety Disorder,No,No,Yes,No,27,F,Normal,Normal,Mild
+Common Cold,Yes,No,Yes,No,24,M,Normal,Normal,Mild
+Asthma,No,Yes,Yes,Yes,34,M,Normal,Normal,Moderate
+Influenza,Yes,Yes,Yes,No,49,F,Normal,Normal,Moderate
+Heart Disease,No,No,Yes,Yes,73,M,High,High,Severe
+Common Cold,Yes,Yes,Yes,No,28,F,Normal,Normal,Mild
+Bronchitis,Yes,Yes,No,No,40,M,Normal,Normal,Moderate
+Pneumonia,Yes,Yes,Yes,Yes,59,F,High,High,Severe
+Anxiety Disorder,No,No,Yes,No,25,M,Normal,Normal,Mild
+Asthma,No,Yes,No,Yes,31,F,Normal,Normal,Moderate
+Common Cold,No,Yes,Yes,No,22,M,Normal,Normal,Mild
+Influenza,Yes,Yes,Yes,No,44,M,Normal,High,Moderate
+Heart Disease,No,No,Yes,Yes,69,F,High,High,Severe
+Bronchitis,Yes,Yes,Yes,No,42,F,Normal,Normal,Moderate
+Pneumonia,Yes,Yes,Yes,Yes,53,M,High,High,Severe
+Common Cold,Yes,No,No,No,19,F,Normal,Normal,Mild
+Asthma,No,Yes,Yes,Yes,30,M,Normal,Normal,Moderate
+Anxiety Disorder,Yes,No,Yes,No,32,F,Normal,Normal,Mild
+Influenza,Yes,Yes,No,No,38,F,Normal,Normal,Moderate
+Common Cold,Yes,Yes,Yes,No,35,M,Normal,Normal,Mild
+Heart Disease,No,No,Yes,Yes,71,M,High,High,Severe
+Bronchitis,Yes,Yes,Yes,No,47,M,Normal,Normal,Moderate
+Pneumonia,Yes,Yes,Yes,Yes,64,F,High,High,Severe
+Asthma,No,Yes,Yes,Yes,26,F,Normal,Normal,Moderate
+Anxiety Disorder,No,No,Yes,No,28,M,Normal,Normal,Mild
+Common Cold,No,Yes,No,No,21,F,Normal,Normal,Mild
+Influenza,Yes,Yes,Yes,No,39,M,Normal,High,Moderate
+Heart Disease,No,No,Yes,Yes,74,F,High,High,Severe
+Bronchitis,Yes,Yes,No,No,41,F,Normal,Normal,Moderate
+Pneumonia,Yes,Yes,Yes,Yes,57,M,High,High,Severe
+Common Cold,Yes,Yes,Yes,No,30,F,Normal,Normal,Mild
+Asthma,No,Yes,Yes,Yes,27,M,Normal,Normal,Moderate
+Anxiety Disorder,No,No,Yes,No,24,F,Normal,Normal,Mild
+Influenza,Yes,Yes,No,No,52,M,Normal,Normal,Moderate
+Common Cold,Yes,No,Yes,No,18,M,Normal,Normal,Mild
+Heart Disease,No,No,Yes,Yes,67,F,High,High,Severe
+Bronchitis,Yes,Yes,Yes,No,36,F,Normal,High,Moderate
+Pneumonia,Yes,Yes,Yes,Yes,63,M,High,High,Severe
+Asthma,No,Yes,No,Yes,23,F,Normal,Normal,Moderate
+Anxiety Disorder,Yes,No,Yes,No,33,M,Normal,Normal,Mild
+Common Cold,No,Yes,Yes,No,25,F,Normal,Normal,Mild
+Influenza,Yes,Yes,Yes,No,51,F,Normal,Normal,Moderate

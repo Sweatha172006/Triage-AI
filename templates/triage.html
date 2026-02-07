@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Assessment - Smart Triage AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Smart Triage AI</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="disclaimer-banner">
+        <strong>⚠️ IMPORTANT DISCLAIMER:</strong> This tool provides preliminary symptom assessment only. 
+        It is <strong>NOT a medical diagnosis.</strong> Always consult with qualified healthcare professionals.
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Symptom Assessment Form</h2>
+                <p>Please provide accurate information for proper urgency assessment</p>
+            </div>
+
+            {% if error %}
+            <div class="alert alert-error">
+                <strong>Error:</strong> {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="triage-form">
+                <!-- Age Section -->
+                <div class="form-section">
+                    <h3>📌 Basic Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="age">Age (years) <span class="required">*</span></label>
+                        <input 
+                            type="number" 
+                            id="age" 
+                            name="age" 
+                            min="0" 
+                            max="150"
+                            placeholder="Enter your age"
+                            required
+                        >
+                        <small>Age helps assess risk levels for various conditions</small>
+                    </div>
+                </div>
+
+                <!-- Symptoms Section -->
+                <div class="form-section">
+                    <h3>🔍 Current Symptoms</h3>
+                    <p class="form-help">Check all symptoms you're currently experiencing</p>
+                    
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="fever" id="fever">
+                            <span class="checkbox-text">🌡️ Fever (elevated body temperature)</span>
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="cough" id="cough">
+                            <span class="checkbox-text">🤧 Cough</span>
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="fatigue" id="fatigue">
+                            <span class="checkbox-text">😴 Fatigue (unusual tiredness)</span>
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="difficulty_breathing" id="difficulty_breathing">
+                            <span class="checkbox-text">🫁 Difficulty Breathing (shortness of breath)</span>
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="chest_pain" id="chest_pain">
+                            <span class="checkbox-text">💔 Chest Pain or Discomfort</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Blood Pressure Section -->
+                <div class="form-section">
+                    <h3>💓 Vital Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="blood_pressure">Blood Pressure Status <span class="required">*</span></label>
+                        <select id="blood_pressure" name="blood_pressure" required>
+                            <option value="">-- Select blood pressure status --</option>
+                            <option value="Low">Low</option>
+                            <option value="Normal">Normal</option>
+                            <option value="High">High</option>
+                        </select>
+                        <small>If unknown, select based on your general health or last reading</small>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">
+                        🔍 Assess Urgency
+                    </button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-large">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+            <div class="form-info">
+                <h4>ℹ️ Information Privacy</h4>
+                <p>
+                    Your responses are used only for this assessment and are not permanently stored or shared. 
+                    No personal information is collected or retained after your session.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Smart Triage AI. For educational and preliminary assessment purposes only.</p>
+    </footer>
+
+    <script>
+        // Form validation
+        document.querySelector('.triage-form').addEventListener('submit', function(e) {
+            const age = document.getElementById('age').value;
+            const bloodPressure = document.getElementById('blood_pressure').value;
+            
+            if (!age || age < 0 || age > 150) {
+                e.preventDefault();
+                alert('Please enter a valid age between 0 and 150');
+                return;
+            }
+            
+            if (!bloodPressure) {
+                e.preventDefault();
+                alert('Please select your blood pressure status');
+                return;
+            }
+        });
+    </script>
+</body>
+</html>

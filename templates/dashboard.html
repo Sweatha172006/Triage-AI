@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Triage AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Smart Triage AI</h1>
+            </div>
+            <div class="navbar-menu">
+                <span class="user-email">{{ email }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="disclaimer-banner">
+        <strong>⚠️ IMPORTANT DISCLAIMER:</strong> This tool provides preliminary symptom assessment for urgency levels only. 
+        <strong>It is NOT a medical diagnosis.</strong> Always consult with qualified healthcare professionals for proper evaluation and treatment.
+    </div>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h2>Welcome to Smart Triage AI</h2>
+                <p>Assess the urgency of your health symptoms</p>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="info-card">
+                    <div class="info-icon">📋</div>
+                    <h3>How It Works</h3>
+                    <p>
+                        Our rule-based system evaluates your symptoms and medical history 
+                        to classify urgency levels as <strong>Low</strong>, <strong>Medium</strong>, 
+                        or <strong>High</strong>, with clear explanations for each classification.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🔒</div>
+                    <h3>Your Privacy</h3>
+                    <p>
+                        All assessments are confidential. Your personal health information 
+                        is never stored in our system and is not used for any other purpose.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">⚕️</div>
+                    <h3>Medical Guidance</h3>
+                    <p>
+                        This tool is designed to help you understand symptom urgency. 
+                        For actual medical diagnosis and treatment, please consult healthcare professionals.
+                    </p>
+                </div>
+            </div>
+
+            <div class="dashboard-action">
+                <a href="{{ url_for('triage') }}" class="btn btn-primary btn-large btn-cta">
+                    🩺 Start New Triage Assessment
+                </a>
+            </div>
+
+            <div class="dashboard-guidelines">
+                <h3>When to Seek Emergency Care</h3>
+                <ul class="emergency-list">
+                    <li>Severe difficulty breathing or shortness of breath</li>
+                    <li>Chest pain or pressure</li>
+                    <li>Severe headache with stiff neck</li>
+                    <li>Severe abdominal pain</li>
+                    <li>Loss of consciousness or severe dizziness</li>
+                    <li>Uncontrolled bleeding</li>
+                    <li>Any other life-threatening symptoms</li>
+                </ul>
+                <p class="emergency-note">
+                    <strong>If you experience any of the above, call emergency services immediately.</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Smart Triage AI. For educational and preliminary assessment purposes only.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Result - Smart Triage AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>Smart Triage AI</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="disclaimer-banner">
+        <strong>⚠️ IMPORTANT DISCLAIMER:</strong> This tool provides preliminary symptom assessment only. 
+        It is <strong>NOT a medical diagnosis.</strong> Always consult with qualified healthcare professionals.
+    </div>
+
+    <div class="container">
+        <div class="result-container">
+            <div class="result-header">
+                <h2>Assessment Result</h2>
+                <p class="result-timestamp">Assessed on {{ result.timestamp[:19] }} UTC</p>
+            </div>
+
+            <!-- Urgency Level Card -->
+            <div class="result-card urgency-card urgency-{{ result.urgency.lower() }}">
+                <div class="urgency-header">
+                    <h3>Urgency Level</h3>
+                </div>
+                <div class="urgency-badge urgency-{{ result.urgency.lower() }}">
+                    {% if result.urgency == 'High' %}
+                        <span class="urgency-icon">🚨</span>
+                    {% elif result.urgency == 'Medium' %}
+                        <span class="urgency-icon">⚠️</span>
+                    {% else %}
+                        <span class="urgency-icon">✓</span>
+                    {% endif %}
+                    <span class="urgency-text">{{ result.urgency }}</span>
+                </div>
+            </div>
+
+            <!-- Recommended Action -->
+            <div class="result-card action-card action-{{ result.urgency.lower() }}">
+                <h3>📋 Recommended Action</h3>
+                <div class="action-content">
+                    <p class="action-text">{{ result.recommended_action }}</p>
+                </div>
+            </div>
+
+            <!-- Explanation -->
+            <div class="result-card explanation-card">
+                <h3>🔍 Assessment Factors</h3>
+                <div class="explanation-list">
+                    {% if result.explanations %}
+                        {% for explanation in result.explanations %}
+                            <div class="explanation-item">
+                                <p>{{ explanation }}</p>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="explanation-item">No specific risk factors identified. Monitor symptoms and seek care if they develop.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Risk Factors -->
+            {% if result.risk_factors %}
+            <div class="result-card risk-card">
+                <h3>⚠️ Identified Risk Factors</h3>
+                <div class="risk-list">
+                    {% for factor in result.risk_factors %}
+                        <div class="risk-item">
+                            <span class="risk-bullet">•</span>
+                            <span class="risk-text">{{ factor }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Guidelines Section -->
+            <div class="result-card guidelines-card">
+                <h3>📖 General Guidelines</h3>
+                <div class="guidelines-content">
+                    {% if result.urgency == 'High' %}
+                        <ul>
+                            <li>Seek medical attention urgently (within hours or immediately if symptoms worsen)</li>
+                            <li>Go to the nearest emergency room or urgent care facility</li>
+                            <li>Call emergency services if experiencing severe symptoms</li>
+                            <li>Do not delay seeking professional medical evaluation</li>
+                        </ul>
+                    {% elif result.urgency == 'Medium' %}
+                        <ul>
+                            <li>Schedule an appointment with your healthcare provider within 24-48 hours</li>
+                            <li>Monitor your symptoms closely</li>
+                            <li>Seek immediate care if symptoms worsen</li>
+                            <li>Stay hydrated and get adequate rest</li>
+                            <li>Contact a healthcare professional if you need guidance</li>
+                        </ul>
+                    {% else %}
+                        <ul>
+                            <li>Monitor your symptoms at home</li>
+                            <li>Rest and maintain good hygiene practices</li>
+                            <li>Stay hydrated and eat nutritious food</li>
+                            <li>Seek medical care if symptoms worsen or persist</li>
+                            <li>For non-emergency concerns, contact your family doctor</li>
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Important Notice -->
+            <div class="result-card notice-card">
+                <h3>⚠️ Important Notice</h3>
+                <div class="notice-content">
+                    <p>
+                        <strong>This assessment is based on information you provided and uses medical guidelines for urgency classification.</strong>
+                    </p>
+                    <ul>
+                        <li>This tool does NOT diagnose diseases</li>
+                        <li>Professional medical evaluation is always necessary for diagnosis and treatment</li>
+                        <li>Use this as a preliminary tool to understand symptom urgency</li>
+                        <li>Consult qualified healthcare professionals for any health concerns</li>
+                        <li>In case of emergency, always call emergency services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="result-actions">
+                <a href="{{ url_for('new_triage') }}" class="btn btn-primary btn-large">
+                    Start New Assessment
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-large">
+                    Return to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Smart Triage AI. For educational and preliminary assessment purposes only.</p>
+    </footer>
+</body>
+</html>
