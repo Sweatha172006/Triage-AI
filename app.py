@@ -1,7 +1,7 @@
 """
 Smart Triage AI - Flask Web Application
 Login-based, rule-driven medical triage system
-"""
+""" 
 
 from flask import Flask, render_template, request, session, redirect, url_for, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
